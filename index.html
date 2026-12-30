@@ -1,0 +1,1125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Fichário TEME 2027</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://firestore.googleapis.com; img-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<style>
+:root{--h:100dvh;--tinta:#1d2126;--fraca:#5a626b;--linha:#d3d7db;--mesa:#e3e5e7;--azul:#1b5288;--azulc:#dfeaf5}
+*{box-sizing:border-box}
+html{height:100%;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{margin:0;position:fixed;top:0;left:0;right:0;height:var(--h);display:flex;flex-direction:column;overflow:hidden;color-scheme:light;background:#fff;color:var(--tinta);font:15px/1.35 Arial,"Liberation Sans",Helvetica,sans-serif}
+button{font:inherit;color:inherit;background:#fff;border:1px solid var(--linha);border-radius:6px;height:40px;min-width:40px;padding:0 10px;cursor:pointer;touch-action:manipulation;-webkit-user-select:none;user-select:none;white-space:nowrap}
+button:hover{background:#f3f5f6}
+button:focus-visible,input:focus-visible{outline:2px solid var(--azul);outline-offset:1px}
+button[aria-pressed=true]{background:var(--azul);border-color:var(--azul);color:#fff}
+
+/* barra de formatação */
+#barra{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:5px 8px;border-bottom:1px solid var(--linha);-webkit-user-select:none;user-select:none}
+#barra .grupo{display:flex;gap:3px}
+#barra .grupo button{padding:0 8px}
+#barra small{font-size:13px;color:var(--fraca);margin-right:3px}
+#zoomBt{min-width:178px;text-align:left}
+#bN{font-weight:bold}#bI{font-style:italic}#bS{text-decoration:underline}
+#estado{margin-left:auto;font-size:13px;line-height:1.15;color:var(--fraca);border-radius:6px;padding:4px 6px;width:138px;text-align:center}
+#estado.rede{color:#8a3b00;background:#ffefd6;font-weight:bold}
+#estado.erro{color:#fff;background:#a61b1b;font-weight:bold}
+#salvar{background:var(--azul);border-color:var(--azul);color:#fff}
+#salvar:hover{background:#164470}
+
+/* barra lateral */
+#corpo{flex:1;min-height:0;display:flex;position:relative}
+#lado{flex:none;width:250px;display:flex;flex-direction:column;background:#f6f7f8;border-right:1px solid var(--linha);z-index:3}
+#lado[hidden],#veu[hidden]{display:none}
+#novos{display:flex;gap:6px;padding:8px}
+#novos button{flex:1;padding:0 4px;font-size:14px}
+#lista{flex:1;overflow-y:auto;padding:0 8px 8px;-webkit-user-select:none;user-select:none}
+#lista .item{display:flex;align-items:center;border-radius:6px}
+#lista .item button{border:0;background:none;height:auto;min-height:42px;text-align:left}
+#lista .nome{flex:1;min-width:0;white-space:normal;overflow-wrap:anywhere;padding:6px 8px}
+#lista .lapis{flex:none;color:var(--fraca);padding:0;width:34px;min-width:34px;text-align:center}
+#lista .area{margin-top:5px;background:#e7eaed}
+#lista .area .nome{font-weight:bold}
+#lista .area.ativa{box-shadow:inset 0 0 0 1.5px var(--azul)}
+#lista .nota{margin-left:14px}
+#lista .nota.ativa{background:var(--azulc)}
+#lista .vazio{margin:6px 0 6px 22px;color:var(--fraca);font-size:14px}
+#lista input{flex:1;min-width:0;font:inherit;font-size:16px;height:38px;margin:2px;padding:0 6px;border:1px solid var(--azul);border-radius:5px}
+#rodape{border-top:1px solid var(--linha);padding:4px 8px;display:flex;flex-direction:column}
+#rodape button{border:0;background:none;height:34px;text-align:left;color:var(--fraca);font-size:13px}
+#veu{position:absolute;inset:0;background:rgba(20,25,30,.28);z-index:2}
+@media (orientation:portrait){#lado{position:absolute;top:0;bottom:0;left:0;width:290px;box-shadow:0 0 18px rgba(0,0,0,.25)}}
+
+@media (max-width:767px){#zoomBt{min-width:0}#barra{gap:5px}#zoomBt small,#tamBt small{margin-right:2px}#estado{width:104px;padding:4px 3px}}
+
+/* folhas */
+#rolo{flex:1;min-width:0;overflow-y:scroll;overflow-x:auto;background:var(--mesa);-webkit-overflow-scrolling:touch;overscroll-behavior:contain;overflow-anchor:none}
+#rolo.ajustada{overflow-x:hidden}
+#palco{position:relative;margin:12px auto}
+#papel{position:absolute;left:0;top:0;width:794px;transform-origin:0 0;overflow:clip}
+#folhas div{position:absolute;left:0;width:794px;height:1123px;background:#fff;border:1px solid #c4c9ce}
+#fluxo{position:absolute;left:76px;top:76px;width:642px}
+#fluxo .e,#fluxo .v{float:left;clear:left;pointer-events:none}
+#fluxo .e{width:0}
+#fluxo .v{width:100%}
+#titulo{display:block;width:100%;margin:0 0 14px;padding:0;border:0;outline:0;resize:none;overflow:hidden;background:none;color:#000;font:bold 27px/34px Arial,"Liberation Sans",Helvetica,sans-serif;border-radius:0}
+#titulo::placeholder{color:#8b939b}
+#ed{outline:0;color:#000;font:12pt/22px Arial,"Liberation Sans",Helvetica,sans-serif;white-space:pre-wrap;overflow-wrap:break-word;text-rendering:geometricPrecision;font-variant-ligatures:none;-webkit-user-select:text;user-select:text;-webkit-hyphens:none;hyphens:none}
+#ed p{margin:0;line-height:22px;tab-size:8}
+/* largura mínima para a linha em branco também ser empurrada para a folha seguinte */
+#ed p::before{content:"";padding-left:.1px}
+#ed p *{font-family:Arial,"Liberation Sans",Helvetica,sans-serif!important;line-height:inherit;color:#000!important;background:none!important;letter-spacing:normal!important}
+#nada{padding:60px 24px;text-align:center;color:var(--fraca)}
+
+/* listas que abrem e avisos */
+#menu{position:fixed;z-index:9;background:#fff;border:1px solid #aeb5bb;border-radius:8px;box-shadow:0 6px 22px rgba(0,0,0,.2);padding:4px;overflow-y:auto}
+#menu button{display:block;width:100%;border:0;text-align:left;padding:0 16px}
+#menu button[aria-selected=true]{background:var(--azulc);font-weight:bold}
+#aviso{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);max-width:90%;background:#23282d;color:#fff;padding:11px 16px;border-radius:8px;z-index:10}
+body:has(#capa:not([hidden]))>:not(#capa,dialog){visibility:hidden}
+#capa{position:fixed;inset:0;background:#fff;z-index:20;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center;font-size:18px;white-space:pre-line}
+dialog{border:0;border-radius:10px;padding:20px;width:min(560px,92vw);max-height:84vh;color:inherit;box-shadow:0 10px 40px rgba(0,0,0,.35);overflow-y:auto}
+dialog::backdrop{background:rgba(20,25,30,.4)}
+dialog h2{margin:0 0 12px;font-size:19px}
+dialog p{margin:0 0 12px;white-space:pre-line;overflow-wrap:anywhere}
+dialog .pe{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;margin-top:16px}
+dialog .forte{background:var(--azul);border-color:var(--azul);color:#fff}
+dialog .perigo{background:#a61b1b;border-color:#a61b1b;color:#fff}
+#lixo .item{display:flex;flex-wrap:wrap;align-items:center;gap:6px;border-top:1px solid var(--linha);padding:9px 0}
+#lixo .item div{flex:1 1 200px;min-width:0;overflow-wrap:anywhere}
+#lixo small{display:block;color:var(--fraca);font-size:13px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header id="barra">
+  <button id="alterna" aria-label="Mostrar ou recolher a barra lateral" title="Mostrar ou recolher a barra lateral">☰</button>
+  <div class="grupo">
+    <button id="tamBt" title="Tamanho da LETRA" aria-haspopup="listbox"><small>Letra</small><b id="tamTx">12</b> ▾</button>
+    <button id="bN" aria-pressed="false" aria-label="Negrito" title="Negrito (Ctrl ou Cmd + B)">B</button>
+    <button id="bI" aria-pressed="false" aria-label="Itálico" title="Itálico (Ctrl ou Cmd + I)">I</button>
+    <button id="bS" aria-pressed="false" aria-label="Sublinhado" title="Sublinhado (Ctrl ou Cmd + U)">U</button>
+  </div>
+  <div class="grupo">
+    <button id="zMenos" aria-label="Diminuir a folha na tela" title="Diminuir a FOLHA na tela">−</button>
+    <button id="zoomBt" title="Tamanho da FOLHA na tela" aria-haspopup="listbox"><small>Folha</small><span id="zoomTx"></span> ▾</button>
+    <button id="zMais" aria-label="Aumentar a folha na tela" title="Aumentar a FOLHA na tela">+</button>
+  </div>
+  <div id="estado" role="status"></div>
+  <button id="salvar" title="Salvar (Ctrl ou Cmd + S)">Salvar</button>
+</header>
+<div id="corpo">
+  <nav id="lado" aria-label="Áreas e anotações">
+    <div id="novos"><button id="novaArea">Nova área</button><button id="novaNota">Nova anotação</button></div>
+    <div id="lista"></div>
+    <div id="rodape"><button id="btLixo">Lixeira</button><button id="btBaixa">Baixar cópia de segurança</button><button id="btRestaura">Restaurar cópia</button><input id="arquivo" type="file" accept=".json,application/json" hidden></div>
+  </nav>
+  <div id="veu" hidden></div>
+  <main id="rolo">
+    <div id="palco"><div id="papel">
+      <div id="folhas"></div>
+      <div id="fluxo">
+        <div id="vaos"></div>
+        <textarea id="titulo" rows="1" maxlength="200" placeholder="Título" aria-label="Título da anotação"></textarea>
+        <div id="ed" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Texto da anotação"></div>
+      </div>
+    </div></div>
+    <div id="nada" hidden>Crie uma área e depois uma anotação para começar.</div>
+  </main>
+</div>
+<div id="menu" role="listbox" hidden></div>
+<div id="aviso" role="alert" hidden></div>
+<dialog id="pergunta"></dialog>
+<dialog id="lixo"></dialog>
+<div id="capa">Abrindo…</div>
+
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const ed = $('ed'), rolo = $('rolo'), titulo = $('titulo');
+
+/* ===== Medidas da folha (A4 a 96 pontos por polegada) ===== */
+const LARG = 794, ALT = 1123, MARG = 76, ESPACO = 24;
+const UTIL = ALT - 2 * MARG;            // altura de texto por folha
+const VAO = 2 * MARG + ESPACO;          // do fim do texto de uma folha ao começo da outra
+const PASSO = UTIL + VAO;
+const PAD = 12;                         // respiro em volta da folha na tela
+const PADRAO = 12;                      // tamanho padrão da letra, em pontos
+const ZW = '\u200B';                    // marca invisível: formato escolhido sem texto marcado
+const TAMANHOS = [8, 9, 10, 11, 12, 14, 16, 18, 20, 24, 28, 32, 36];
+const ZOOMS = [50, 75, 100, 125, 150, 200];
+
+/* ===== Dados =====
+   Cada área e cada anotação é um item, gravado em registro separado no banco. */
+let itens = new Map(), areaAtiva = null, nota = null;
+const T = (t, f = {}) => ({ t, b: false, i: false, u: false, s: PADRAO, ...f });
+const novoId = () => { const a = 'ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789'; let r = '';
+  while (r.length < 20) for (const x of crypto.getRandomValues(new Uint8Array(32))) if (x < 248 && r.length < 20) r += a[x % 62]; return r; };
+let ultOrdem = 0;
+const novaOrdem = () => ultOrdem = Math.max(Date.now(), ultOrdem + 1);
+const META = ['titulo', 'area', 'areaNome', 'ordem', 'lixo'];
+const novoItem = (tipo, m) => ({ id: novoId(), tipo, titulo: '', area: '', areaNome: '', ordem: novaOrdem(), lixo: 0, ps: null, partes: 1, crev: '', base: null, orig: null, suja: null, v: 0, revs: [], ...m });
+const emOrdem = l => l.sort((a, b) => a.ordem - b.ordem || (a.id < b.id ? -1 : 1));
+const areasVivas = () => emOrdem([...itens.values()].filter(x => x.tipo === 'area' && !x.lixo));
+const notasDe = (a, comLixo) => emOrdem([...itens.values()].filter(x => x.tipo === 'nota' && x.area === a.id && (comLixo || !x.lixo)));
+function criaArea(titulo) { const a = novoItem('area', { titulo }); itens.set(a.id, a); a.aberta = true; toca(a, false); return a; }
+function criaNota(area, titulo, ps) { const n = novoItem('nota', { titulo, area: area.id, areaNome: area.titulo, ps: ps || [[T('')]] }); itens.set(n.id, n); toca(n, true); return n; }
+
+/* formato gravado: cada parágrafo é uma lista de [texto, formato, tamanho]; formato soma 1=negrito 2=itálico 4=sublinhado */
+const compacta = ps => ps.map(p => p.map(r => { const f = (r.b ? 1 : 0) + (r.i ? 2 : 0) + (r.u ? 4 : 0); return r.s !== PADRAO ? [r.t, f, r.s] : f ? [r.t, f] : [r.t]; }));
+const expande = c => c.map(p => p.map(([t, f = 0, s = PADRAO]) => ({ t, b: !!(f & 1), i: !!(f & 2), u: !!(f & 4), s })));
+
+/* ===== Leitura e montagem do texto formatado ===== */
+const mesmo = (x, y) => x.b === y.b && x.i === y.i && x.u === y.u && x.s === y.s;
+const tam = ps => ps.reduce((n, r) => n + r.t.length, 0);
+
+function formatoDe(el, c, comTamanho) {
+  const n = { ...c }, tag = el.tagName, st = el.style;
+  if (/^(B|STRONG|H[1-6]|TH)$/.test(tag)) n.b = true;
+  if (/^(I|EM)$/.test(tag)) n.i = true;
+  if (/^(U|INS)$/.test(tag)) n.u = true;
+  if (!st) return n;
+  const w = st.fontWeight;
+  if (w) n.b = /bold/.test(w) || parseInt(w) >= 600;
+  if (st.fontStyle) n.i = /italic|oblique/.test(st.fontStyle);
+  if (/underline/.test(st.textDecorationLine || st.textDecoration || '')) n.u = true;
+  if (comTamanho && st.fontSize) {
+    const v = parseFloat(st.fontSize);
+    if (/pt$/.test(st.fontSize)) n.s = v; else if (/px$/.test(st.fontSize)) n.s = Math.round(v * 1.5) / 2;
+  }
+  return n;
+}
+function junta(runs) {
+  const r = [];
+  for (const x of runs) { if (!x.t) continue; const u = r[r.length - 1]; if (u && mesmo(u, x)) u.t += x.t; else r.push({ ...x }); }
+  return r.length ? r : [{ ...(runs[runs.length - 1] || T('')), t: '' }];
+}
+function lerP(p) {                       // um parágrafo da folha -> trechos
+  const runs = []; let vazio = T('');
+  (function anda(n, c) {
+    for (const f of n.childNodes) {
+      if (f.nodeType === 3) { const t = f.data.replaceAll(ZW, '').replaceAll('\u00a0', ' '); vazio = { ...c, t: '' }; if (t) runs.push({ ...c, t }); }
+      else if (f.nodeType === 1) { const k = formatoDe(f, c, true); vazio = { ...k, t: '' }; anda(f, k); }
+    }
+  })(p, T(''));
+  return junta(runs.length ? runs : [vazio]);
+}
+function montaP(runs) {                  // trechos -> um parágrafo da folha
+  const p = document.createElement('p');
+  for (const r of runs) {
+    let d = p; const entra = t => { const e = document.createElement(t); d.appendChild(e); d = e; return e; };
+    if (r.s !== PADRAO) entra('span').style.fontSize = r.s + 'pt';
+    if (r.b) entra('b'); if (r.i) entra('i'); if (r.u) entra('u');
+    d.appendChild(r.t ? document.createTextNode(r.t) : document.createElement('br'));
+  }
+  return p;
+}
+function lerTudo() { return Array.from(ed.children, lerP); }
+function corta(runs, a, b) {
+  const r = []; let k = 0;
+  for (const x of runs) { const t = x.t.slice(Math.max(0, a - k), Math.max(0, b - k)); if (t) r.push({ ...x, t }); k += x.t.length; }
+  return r.length ? r : [{ ...runs[0], t: '' }];
+}
+const BLOCO = /^(P|DIV|H[1-6]|LI|UL|OL|DL|DT|DD|TABLE|TBODY|THEAD|TFOOT|TR|TD|TH|SECTION|ARTICLE|HEADER|FOOTER|MAIN|ASIDE|NAV|BLOCKQUOTE|PRE|FIGURE|FIGCAPTION|ADDRESS|FORM|HR|BODY)$/;
+function lerColado(html) {               // texto de fora -> só negrito, itálico, sublinhado e parágrafos
+  const doc = new DOMParser().parseFromString(html, 'text/html'), ps = []; let cur = null;
+  (function anda(n, c, pre) {
+    for (const f of n.childNodes) {
+      if (f.nodeType === 3) {
+        let t = f.data.replaceAll(ZW, '');
+        if (pre) {
+          t.split(/\r?\n/).forEach((l, k) => { if (k) { if (!cur) ps.push([]); cur = null; } if (l) { if (!cur) ps.push(cur = []); cur.push({ ...c, t: l }); } });
+          continue;
+        }
+        t = t.replace(/[ \t\r\n\f]+/g, ' ');
+        const u = cur && cur[cur.length - 1];
+        if (!u || / $/.test(u.t)) t = t.replace(/^ /, '');
+        if (!t) continue;
+        if (!cur) ps.push(cur = []);
+        cur.push({ ...c, t: t.replace(/\u00a0/g, ' ') });
+      } else if (f.nodeType === 1) {
+        const tag = f.tagName;
+        if (/^(SCRIPT|STYLE|TITLE|META|LINK|TEMPLATE|NOSCRIPT|SVG|IMG|OBJECT|IFRAME|SELECT|TEXTAREA)$/i.test(tag) || (f.style && f.style.display === 'none')) continue;
+        if (tag === 'BR') { if (!f.classList.contains('Apple-interchange-newline')) { if (!cur) ps.push([]); cur = null; } continue; }
+        const bl = BLOCO.test(tag); if (bl) cur = null;
+        anda(f, formatoDe(f, c, false), pre || tag === 'PRE' || /^pre/.test(f.style ? f.style.whiteSpace : ''));
+        if (bl) cur = null;
+      }
+    }
+  })(doc.body, T(''), false);
+  return ps.map(p => {
+    const r = junta(p.length ? p : [T('')]);
+    r[r.length - 1].t = r[r.length - 1].t.replace(/ +$/, '');
+    return junta(r);
+  });
+}
+const lerSimples = (t, c) => t.replace(/\r\n?/g, '\n').split('\n').map(l => [{ ...c, t: l.replace(/\u00a0/g, ' ') }]);
+
+/* ===== Cursor e trecho marcado, em (parágrafo, posição) ===== */
+function ponto(no, off) {
+  if (no === ed) {
+    if (off >= ed.children.length) { const p = ed.children.length - 1; return { p, o: tam(lerP(ed.children[p])) }; }
+    return { p: off, o: 0 };
+  }
+  let p = no; while (p.parentNode !== ed) p = p.parentNode;
+  const r = document.createRange(); r.setStart(p, 0); r.setEnd(no, off);
+  return { p: Array.prototype.indexOf.call(ed.children, p), o: r.toString().replaceAll(ZW, '').length };
+}
+function selecao() {
+  const s = getSelection();
+  if (!s.rangeCount || !ed.contains(s.anchorNode) || !ed.contains(s.focusNode) || !ed.firstElementChild) return null;
+  const a = ponto(s.anchorNode, s.anchorOffset), f = s.isCollapsed ? a : ponto(s.focusNode, s.focusOffset);
+  const inv = f.p < a.p || (f.p === a.p && f.o < a.o);
+  return { ini: inv ? f : a, fim: inv ? a : f, inv, so: s.isCollapsed || (a.p === f.p && a.o === f.o) };
+}
+function acha(pt, inicio) {
+  const p = ed.children[Math.min(pt.p, ed.children.length - 1)], w = document.createTreeWalker(p, 4);
+  let n, ult = null, k = pt.o;
+  while ((n = w.nextNode())) {
+    if (inicio ? k < n.length : k <= n.length) return [n, k];
+    k -= n.length; ult = n;
+  }
+  if (ult) return [ult, ult.length];
+  const br = p.querySelector('br');
+  return br ? [br.parentNode, Array.prototype.indexOf.call(br.parentNode.childNodes, br)] : [p, 0];
+}
+function marca(q) {
+  const s = getSelection(), a = acha(q.ini, !q.so), b = q.so ? a : acha(q.fim, false);
+  if (q.inv) s.setBaseAndExtent(b[0], b[1], a[0], a[1]); else s.setBaseAndExtent(a[0], a[1], b[0], b[1]);
+}
+let guardada = null;                     // última marcação feita dentro do texto
+function retoma() {                      // garante que o botão age no trecho que estava marcado
+  if (!nota) return null;
+  let q = selecao();
+  if (!q && guardada && guardada.nota === nota) { ed.focus({ preventScroll: true }); marca(guardada.q); q = guardada.q; }
+  else if (q && document.activeElement !== ed) { ed.focus({ preventScroll: true }); marca(q); }
+  return q;
+}
+
+/* ===== Desfazer ===== */
+let pilha = [], volta = [], grupo = null;
+function registra(tipo) {
+  const t = Date.now();
+  volta = [];
+  if (!getSelection().isCollapsed) grupo = null;   // mexer num trecho marcado é sempre um passo próprio
+  if (tipo && grupo && grupo.tipo === tipo && t - grupo.ult < 1000 && t - grupo.ini < 5000) { grupo.ult = t; return; }
+  const h = ed.innerHTML, topo = pilha[pilha.length - 1];
+  if (!topo || topo.h !== h) pilha.push({ h, q: selecao() });
+  if (pilha.length > 200) pilha.shift();
+  grupo = tipo ? { tipo, ini: t, ult: t } : null;
+}
+function passo(de, para) {
+  const h = ed.innerHTML, q = selecao();
+  let e; do e = de.pop(); while (e && e.h === h);
+  grupo = null;
+  if (!e) return;
+  para.push({ h, q });
+  ed.innerHTML = e.h; pend = null;
+  if (e.h.includes(ZW)) ed.replaceChildren(...lerTudo().map(montaP));
+  if (e.q) marca(e.q);
+  mudou();
+}
+const desfaz = () => passo(pilha, volta), refaz = () => passo(volta, pilha);
+
+/* ===== Formatação ===== */
+let pend = null;                         // texto invisível que segura o formato antes de digitar
+function formatoNoCursor() {
+  const s = getSelection(); let n = s.focusNode; const cam = [];
+  if (n.nodeType === 1 && n !== ed) { let f = n.childNodes[s.focusOffset] || n.lastChild; while (f && f.nodeType === 1 && f.tagName !== 'BR' ) { n = f; f = f.firstChild; } }
+  for (; n && n !== ed; n = n.parentNode) if (n.nodeType === 1) cam.unshift(n);
+  return cam.reduce((c, e) => formatoDe(e, c, true), T(''));
+}
+function trechos(q) {                    // parágrafos atingidos pela marcação, já separados em antes/dentro/depois
+  let ult = q.fim.p; if (q.fim.o === 0 && ult > q.ini.p) ult--;
+  const r = [];
+  for (let i = q.ini.p; i <= ult; i++) {
+    const m = lerP(ed.children[i]), n = tam(m), a = i === q.ini.p ? q.ini.o : 0, b = i === q.fim.p ? q.fim.o : n;
+    r.push({ i, n, antes: a ? corta(m, 0, a) : [], dentro: n ? (b > a ? corta(m, a, b) : []) : m, depois: b < n ? corta(m, b, n) : [] });
+  }
+  return r;
+}
+function formata(prop, valor) {
+  const q = retoma(); if (!q) return;
+  if (q.so) {
+    const c = formatoNoCursor(); c[prop] = prop === 's' ? valor : !c[prop];
+    const p = ed.children[q.ini.p], m = lerP(p), n = tam(m);
+    const novo = montaP([...(q.ini.o ? corta(m, 0, q.ini.o) : []), { ...c, t: ZW }, ...(q.ini.o < n ? corta(m, q.ini.o, n) : [])]);
+    p.replaceWith(novo);
+    const w = document.createTreeWalker(novo, 4); while ((pend = w.nextNode()) && pend.data !== ZW);
+    getSelection().collapse(pend, 1);
+    grupo = null; pagina(); botoes(); return;
+  }
+  registra();
+  const tr = trechos(q), cheios = tr.flatMap(x => x.dentro).filter(r => r.t), base = cheios.length ? cheios : tr.flatMap(x => x.dentro);
+  const v = prop === 's' ? valor : !base.every(r => r[prop]);
+  for (const x of tr) ed.children[x.i].replaceWith(montaP(junta([...x.antes, ...x.dentro.map(r => ({ ...r, [prop]: v })), ...x.depois])));
+  marca(q); mudou();
+}
+function tiraPend() {                    // o formato escolhido não foi usado: remove a marca invisível
+  const n = pend; pend = null;
+  if (!n || !n.isConnected || n.data !== ZW) return;
+  let p = n; while (p.parentNode !== ed) p = p.parentNode;
+  const q = selecao(); p.replaceWith(montaP(lerP(p))); if (q && document.activeElement === ed) marca(q);
+}
+function botoes() {
+  const q = selecao(); if (!q) return;
+  let rs;
+  if (q.so) rs = [formatoNoCursor()];
+  else { const d = trechos(q).flatMap(x => x.dentro); rs = d.filter(r => r.t); if (!rs.length) rs = d; }
+  const todos = k => rs.length > 0 && rs.every(r => r[k]);
+  $('bN').setAttribute('aria-pressed', todos('b')); $('bI').setAttribute('aria-pressed', todos('i')); $('bS').setAttribute('aria-pressed', todos('u'));
+  $('tamTx').textContent = rs.length && rs.every(r => r.s === rs[0].s) ? String(rs[0].s).replace('.', ',') : '–';
+}
+
+/* ===== Colar, copiar e recortar ===== */
+let copiado = null;                      // o que foi copiado daqui mesmo volta com o tamanho da letra
+function insere(ps) {
+  const q = retoma(); if (!q || !ps.length) return;
+  registra();
+  const A = lerP(ed.children[q.ini.p]), B = lerP(ed.children[q.fim.p]);
+  const novos = ps.map(p => p.map(r => ({ ...r })));
+  const n = novos.length - 1, fim = n ? tam(novos[n]) : q.ini.o + tam(novos[0]);
+  if (q.ini.o) novos[0] = [...corta(A, 0, q.ini.o), ...novos[0]];
+  if (q.fim.o < tam(B)) novos[n] = [...novos[n], ...corta(B, q.fim.o, tam(B))];
+  for (let i = q.fim.p; i > q.ini.p; i--) ed.children[i].remove();
+  ed.children[q.ini.p].replaceWith(...novos.map(p => montaP(junta(p))));
+  const pt = { p: q.ini.p + n, o: fim };
+  marca({ ini: pt, fim: pt, so: true }); mudou();
+}
+ed.addEventListener('paste', e => {
+  e.preventDefault();
+  const d = e.clipboardData, html = d.getData('text/html'), txt = d.getData('text/plain').replace(/\r\n?/g, '\n');
+  if (!retoma()) return;
+  if (copiado && copiado.txt === txt) return insere(copiado.ps);
+  const c = formatoNoCursor();
+  let ps = html ? lerColado(html).map(p => p.map(r => ({ ...r, s: c.s }))) : [];
+  if (!ps.some(p => tam(p))) ps = txt ? lerSimples(txt, c) : [];
+  insere(ps);
+});
+function copia(e) {
+  const q = selecao(); e.preventDefault(); if (!q || q.so) return false;
+  const ps = [];
+  for (let i = q.ini.p; i <= q.fim.p; i++) { const m = lerP(ed.children[i]); ps.push(corta(m, i === q.ini.p ? q.ini.o : 0, i === q.fim.p ? q.fim.o : Infinity)); }
+  copiado = { ps, txt: ps.map(p => p.map(r => r.t).join('')).join('\n') };
+  e.clipboardData.setData('text/plain', copiado.txt);
+  e.clipboardData.setData('text/html', '<div style="font-family:Arial;white-space:pre-wrap">' + ps.map(p => montaP(p).outerHTML).join('') + '</div>');
+  return true;
+}
+ed.addEventListener('copy', copia);
+ed.addEventListener('cut', e => { if (copia(e)) insere([[{ ...formatoNoCursor(), t: '' }]]); });
+for (const t of ['dragstart', 'drop']) ed.addEventListener(t, e => e.preventDefault());
+
+/* ===== Recuo (Tab e Shift+Tab) ===== */
+function recua(tira) {
+  const q = retoma(); if (!q) return;
+  if (!tira && q.so) return insere([[{ ...formatoNoCursor(), t: '\t' }]]);
+  let ult = q.fim.p; if (q.fim.o === 0 && ult > q.ini.p) ult--;
+  const lista = []; for (let i = q.ini.p; i <= ult; i++) { const m = lerP(ed.children[i]); if (!tira || m[0].t[0] === '\t') lista.push([i, m]); }
+  if (!lista.length) return;
+  registra();
+  for (const [i, m] of lista) {
+    ed.children[i].replaceWith(montaP(junta(tira ? [{ ...m[0], t: m[0].t.slice(1) }, ...m.slice(1)] : [{ ...m[0], t: '\t' + m[0].t }, ...m.slice(1)])));
+    for (const k of q.so ? ['ini'] : ['ini', 'fim']) if (q[k].p === i) q[k] = { p: i, o: Math.max(0, q[k].o + (tira ? -1 : (q[k].o || k === 'fim') ? 1 : 0)) };
+  }
+  if (q.so) q.fim = q.ini;
+  marca(q); mudou();
+}
+
+/* ===== Digitação ===== */
+let compondo = false, atalho = 0;
+const recente = () => Date.now() - atalho < 150;   // evita agir duas vezes no mesmo atalho
+ed.addEventListener('compositionstart', () => compondo = true);
+ed.addEventListener('compositionend', () => { compondo = false; setTimeout(() => { if (!compondo) arruma(); }, 0); });
+ed.addEventListener('beforeinput', e => {
+  const t = e.inputType, f = { formatBold: 'b', formatItalic: 'i', formatUnderline: 'u' }[t];
+  if (f) { e.preventDefault(); if (!recente()) formata(f); return; }
+  if (t === 'historyUndo') { e.preventDefault(); if (!recente()) desfaz(); return; }
+  if (t === 'historyRedo') { e.preventDefault(); if (!recente()) refaz(); return; }
+  if (/^(format|insertFromDrop|insertOrderedList|insertUnorderedList|insertHorizontalRule|insertLink)/.test(t)) { e.preventDefault(); return; }
+  if (/^insert(LineBreak|Paragraph)$/.test(t) && !compondo) { e.preventDefault(); const v = { ...formatoNoCursor(), t: '' }; insere([[v], [v]]); return; }
+  if (/^delete/.test(t) && pend && pend.data === ZW) { e.preventDefault(); tiraPend(); document.execCommand(/Forward/.test(t) ? 'forwardDelete' : 'delete'); return; }
+  if (e.isComposing || compondo) { registra('digita'); return; }
+  registra(/^insert(Text|Composition|Replacement)/.test(t) ? 'digita' : /^delete/.test(t) ? 'apaga' : null);
+});
+function arruma() {                      // conserta sobras que o navegador deixa ao juntar ou dividir parágrafos
+  if (!ed.firstElementChild) { ed.replaceChildren(montaP([T('')])); getSelection().collapse(ed.firstChild, 0); }
+  if (ed.querySelector(':scope > :not(p)') || Array.prototype.some.call(ed.childNodes, n => n.nodeType === 3)) {
+    const txt = ed.innerHTML; ed.replaceChildren(...lerColado(txt).map(montaP));
+    const p = ed.children.length - 1, pt = { p, o: tam(lerP(ed.children[p])) }; marca({ ini: pt, fim: pt, so: true });
+  }
+  if (pend && pend.isConnected && pend.length > 1) { const i = pend.data.indexOf(ZW); if (i >= 0) pend.deleteData(i, 1); pend = null; }
+  const s = getSelection(); let p = s.focusNode;
+  if (!p || p === ed || !ed.contains(p)) return;
+  while (p.parentNode !== ed) p = p.parentNode;
+  const sujo = x => x.textContent.includes('\u00a0') || Array.prototype.some.call(x.querySelectorAll('*'), e => !/^(B|I|U|BR|SPAN)$/.test(e.tagName)
+    || (e.tagName === 'SPAN' ? !/^font-size: ?[\d.]+pt;?$/.test(e.getAttribute('style') || '') : e.hasAttribute('style')));
+  const ruins = [p.previousElementSibling, p].filter(x => x && sujo(x));
+  if (ruins.length) { const q = selecao(); ruins.forEach(x => x.replaceWith(montaP(lerP(x)))); marca(q); }
+}
+ed.addEventListener('input', () => { if (!compondo) arruma(); mudou(); });
+function mudou() { pagina(); cursorVisivel(); botoes(); lido = false; toca(nota, true); }
+let lido = true;                         // o texto da folha já foi copiado para a memória?
+function recolhe() { if (nota && nota.ps && !lido) { nota.ps = lerTudo(); lido = true; } }
+document.addEventListener('selectionchange', () => {
+  const q = selecao(); if (!q) return;
+  if (pend && !compondo && getSelection().focusNode !== pend) tiraPend();
+  guardada = { nota, q }; botoes();
+});
+ed.addEventListener('pointerdown', () => grupo = null);
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') fechaMenu();
+  if (/^(Arrow|Home|End|Page)/.test(e.key)) grupo = null;
+  if ((e.key === 'Tab' || e.code === 'Tab') && document.activeElement === ed && !e.ctrlKey && !e.metaKey && !e.altKey && !compondo) { e.preventDefault(); recua(e.shiftKey); return; }
+  if (!(e.ctrlKey || e.metaKey) || e.altKey) return;
+  const k = e.key.toLowerCase();
+  if (k === 's') { e.preventDefault(); salva(); return; }
+  if (document.activeElement !== ed) return;
+  if ('biuzy'.includes(k)) e.preventDefault();
+  if (k === 'y' || (k === 'z' && e.shiftKey)) { atalho = Date.now(); refaz(); return; }
+  if (e.shiftKey) return;
+  if ('biu'.includes(k)) { atalho = Date.now(); if (!e.repeat) formata(k); }
+  if (k === 'z') { atalho = Date.now(); desfaz(); }
+});
+
+/* ===== Divisão em folhas =====
+   O texto é um só. Entre as folhas há um "vão" que nenhuma linha pode ocupar,
+   então o próprio navegador desce a linha inteira para a folha seguinte. */
+let escala = 1, nFolhas = 0, ajustes = [];
+function vaos(n) {
+  const v = $('vaos');
+  while (v.children.length > 2 * n) v.lastChild.remove();
+  while (v.children.length < 2 * n) {
+    const e = document.createElement('div'), g = document.createElement('div');
+    e.className = 'e'; g.className = 'v'; e.style.height = UTIL + 'px'; g.style.height = VAO + 'px'; v.append(e, g);
+  }
+}
+function ajusta(i, a) {
+  const v = $('vaos').children; ajustes[i] = a;
+  v[2 * i].style.height = UTIL - a + 'px'; v[2 * i + 1].style.height = VAO + a + 'px';
+}
+function linhaCortada(i, topo) {         // procura uma linha que invada o vão depois da folha i
+  const lim = i * PASSO + UTIL, ps = ed.children; let a = 0, b = ps.length - 1;
+  const y = v => (v - topo) / escala;
+  while (a < b) { const m = (a + b) >> 1; if (y(ps[m].getBoundingClientRect().bottom) > lim + .5) b = m; else a = m + 1; }
+  const r = document.createRange(); r.selectNodeContents(ps[a]);
+  let sobe = Infinity;
+  const rs = Array.from(r.getClientRects(), q => [y(q.top), y(q.bottom)]).filter(q => q[1] > q[0]);
+  for (const [t, f] of rs) if (t < lim - .5 && f > lim + .5) sobe = Math.min(sobe, t - (f - t) * .11);
+  return sobe === Infinity ? 0 : Math.min(UTIL / 2, Math.max(1, lim - sobe));
+}
+function alturaTitulo() { titulo.style.height = 'auto'; titulo.style.height = titulo.scrollHeight + 'px'; }
+function pagina() {                      // só mexe na folha quando algo mudou, para a digitação não travar
+  if (!nota) return;
+  const flx = $('fluxo');
+  const precisa = () => Math.max(1, Math.ceil(((ed.lastElementChild.getBoundingClientRect().bottom - flx.getBoundingClientRect().top) / escala + VAO - 1) / PASSO));
+  const temVaos = () => $('vaos').children.length / 2;
+  ajustes.forEach((a, i) => { if (a && i < temVaos()) ajusta(i, 0); }); ajustes = [];
+  const conta = () => { let n = precisa(); while (n > temVaos()) { vaos(n + 3); n = precisa(); } return n; };
+  let n = conta();
+  for (let i = 0; i < n - 1; i++) {
+    const a = linhaCortada(i, flx.getBoundingClientRect().top);
+    if (a) { ajusta(i, a); n = conta(); }
+  }
+  if (temVaos() > n + 8) vaos(n + 3);
+  if (n !== nFolhas) {
+    nFolhas = n;
+    $('folhas').innerHTML = Array.from({ length: n }, (_, i) => `<div style="top:${i * (ALT + ESPACO)}px"></div>`).join('');
+    $('papel').style.height = alturaTotal() + 'px';
+    palco();
+  }
+  const mh = Math.max(0, alturaTotal() - 2 * MARG - ed.offsetTop) + 'px';
+  if (ed.style.minHeight !== mh) ed.style.minHeight = mh;
+}
+const alturaTotal = () => nFolhas * (ALT + ESPACO) - ESPACO;
+
+/* ===== Tamanho da folha na tela e giro ===== */
+const deitado = matchMedia('(orientation: landscape)');
+const pos = () => deitado.matches ? 'horizontal' : 'vertical';
+const zoom = { horizontal: 'ajustar', vertical: 'ajustar' };
+for (const k in zoom) try { const v = localStorage.getItem('fichario-zoom-' + k); if (v === 'ajustar' || ZOOMS.includes(+v)) zoom[k] = v === 'ajustar' ? v : +v; } catch (e) {}
+let ancora = { x: .5, y: 0 }, posto = { x: 0, y: 0 }, cursorNaTela = false;
+function palco() { $('palco').style.width = LARG * escala + 'px'; $('palco').style.height = alturaTotal() * escala + 'px'; }
+function aplicaZoom() {
+  const z = zoom[pos()];
+  $('zoomTx').textContent = z === 'ajustar' ? 'Ajustar à largura' : z + '%';
+  rolo.classList.toggle('ajustada', z === 'ajustar');
+  escala = z === 'ajustar' ? Math.max(.2, (rolo.clientWidth - 2 * PAD) / LARG) : z / 100;
+  $('papel').style.transform = `scale(${escala})`;
+  palco();
+  rolo.scrollTop = ancora.y * escala;
+  rolo.scrollLeft = ancora.x * rolo.scrollWidth - rolo.clientWidth / 2;
+  if (cursorNaTela) cursorVisivel();
+  posto = { x: rolo.scrollLeft, y: rolo.scrollTop };
+}
+function escolheZoom(z) {
+  zoom[pos()] = z; try { localStorage.setItem('fichario-zoom-' + pos(), z); } catch (e) {}
+  aplicaZoom();
+}
+function passoZoom(d) {
+  const a = Math.round(escala * 100);
+  const z = d > 0 ? ZOOMS.find(v => v > a) : [...ZOOMS].reverse().find(v => v < a);
+  if (z) escolheZoom(z);
+}
+rolo.addEventListener('scroll', () => {  // lembra o ponto da leitura; ignora rolagem feita pelo próprio programa
+  if (Math.abs(rolo.scrollTop - posto.y) > 1.5 || Math.abs(rolo.scrollLeft - posto.x) > 1.5) {
+    ancora = { x: (rolo.scrollLeft + rolo.clientWidth / 2) / rolo.scrollWidth, y: rolo.scrollTop / escala };
+    posto = { x: rolo.scrollLeft, y: rolo.scrollTop };
+  }
+  veCursor();
+}, { passive: true });
+function retCursor() {
+  const s = getSelection(); if (!s.rangeCount || !ed.contains(s.focusNode)) return null;
+  const r = document.createRange(); r.setStart(s.focusNode, s.focusOffset); r.collapse(true);
+  const l = r.getClientRects(); if (l.length) return l[l.length - 1];
+  const n = s.focusNode, e = n.nodeType === 1 ? (n.childNodes[s.focusOffset] || n) : n.parentNode;
+  return e.getBoundingClientRect ? e.getBoundingClientRect() : n.parentNode.getBoundingClientRect();
+}
+function veCursor() { const c = retCursor(), r = rolo.getBoundingClientRect(); cursorNaTela = !!c && c.bottom > r.top && c.top < r.bottom; }
+function cursorVisivel() {
+  const c = retCursor(); if (!c) return;
+  const r = rolo.getBoundingClientRect(), d = Math.min(56, r.height / 5);
+  if (c.bottom > r.bottom - d) rolo.scrollTop += c.bottom - r.bottom + d;
+  else if (c.top < r.top + 20) rolo.scrollTop -= r.top + 20 - c.top;
+  if (c.left > r.right - 20) rolo.scrollLeft += c.left - r.right + 60;
+  else if (c.left < r.left) rolo.scrollLeft -= r.left - c.left + 40;
+  cursorNaTela = true;
+}
+document.addEventListener('selectionchange', veCursor);
+
+let ladoAberto = true, ladoDeitado = true;
+function mostraLado(v) {
+  ladoAberto = v; if (deitado.matches) ladoDeitado = v;
+  $('lado').hidden = !v; $('veu').hidden = !v || deitado.matches;
+  $('alterna').setAttribute('aria-expanded', v);
+  aplicaZoom();
+}
+function girou() { fechaMenu(); mostraLado(deitado.matches ? ladoDeitado : false); }
+deitado.addEventListener('change', girou);
+let ultTam = '';
+const observa = new ResizeObserver(() => { const t = rolo.clientWidth + 'x' + rolo.clientHeight; if (t !== ultTam) { ultTam = t; fechaMenu(); aplicaZoom(); } });
+observa.observe(rolo);
+if (window.visualViewport) {             // teclado do iPad: a tela termina onde ele começa
+  const vv = window.visualViewport, mede = () => { if (Math.abs(vv.scale - 1) > .01) return;
+    document.documentElement.style.setProperty('--h', vv.height + 'px'); document.body.style.top = vv.offsetTop + 'px'; };
+  vv.addEventListener('resize', mede); vv.addEventListener('scroll', mede);
+}
+
+/* ===== Listas que abrem (não tiram o cursor do texto) ===== */
+let menuDe = null;
+function fechaMenu() { $('menu').hidden = true; menuDe = null; }
+function abreMenu(bt, itens, atual, faz) {
+  if (menuDe === bt) return fechaMenu();
+  const m = $('menu'); menuDe = bt;
+  m.replaceChildren(...itens.map(([v, t]) => {
+    const b = document.createElement('button'); b.textContent = t; b.setAttribute('role', 'option'); b.setAttribute('aria-selected', v === atual);
+    b.onclick = () => { fechaMenu(); faz(v); }; return b;
+  }));
+  const r = bt.getBoundingClientRect(); m.hidden = false;
+  m.style.left = r.left + 'px'; m.style.top = r.bottom + 4 + 'px'; m.style.minWidth = r.width + 'px';
+  m.style.maxHeight = document.body.clientHeight - r.bottom - 12 + 'px';
+}
+for (const id of ['barra', 'menu']) $(id).addEventListener('mousedown', e => e.preventDefault());
+document.addEventListener('pointerdown', e => { if (menuDe && !$('menu').contains(e.target) && !menuDe.contains(e.target)) fechaMenu(); });
+
+$('bN').onclick = () => formata('b'); $('bI').onclick = () => formata('i'); $('bS').onclick = () => formata('u');
+$('tamBt').onclick = () => abreMenu($('tamBt'), TAMANHOS.map(v => [v, String(v)]), +$('tamTx').textContent, v => formata('s', v));
+$('zoomBt').onclick = () => abreMenu($('zoomBt'), [['ajustar', 'Ajustar à largura'], ...ZOOMS.map(v => [v, v + '%'])], zoom[pos()], escolheZoom);
+$('zMais').onclick = () => passoZoom(1); $('zMenos').onclick = () => passoZoom(-1);
+$('alterna').onclick = () => mostraLado(!ladoAberto);
+$('veu').onclick = () => mostraLado(false);
+
+let relAviso = 0;
+function avisa(t) { $('aviso').textContent = t; $('aviso').hidden = false; clearTimeout(relAviso); relAviso = setTimeout(() => $('aviso').hidden = true, 3500); }
+$('salvar').onclick = () => salva();
+function pergunta(titulo, texto, botoes) {  // janela com pergunta; devolve o botão escolhido
+  return new Promise(res => {
+    const d = $('pergunta'), h = document.createElement('h2'), p = document.createElement('p'), pe = document.createElement('div');
+    h.textContent = titulo; p.textContent = texto; pe.className = 'pe'; let r = null;
+    for (const [v, t, c] of botoes) { const b = document.createElement('button'); b.textContent = t; b.className = c || ''; b.onclick = () => { r = v; d.close(); }; pe.append(b); }
+    d.replaceChildren(h, p, pe); d.onclose = () => res(r); if (d.open) d.close(); d.showModal();
+  });
+}
+
+/* ===== Áreas e anotações ===== */
+let confirma = () => {};                 // conclui a renomeação em andamento
+let editando = null;                     // área ou anotação que está sendo renomeada
+function desenha() {
+  const l = $('lista'), y = l.scrollTop, fr = document.createDocumentFragment();
+  const bt = (cl, tx, faz, rot) => { const b = document.createElement('button'); b.className = cl; b.textContent = tx; b.onclick = () => { confirma(); faz(); }; if (rot) { b.setAttribute('aria-label', rot); b.title = rot; } return b; };
+  const linha = (obj, cl, tx, faz) => {
+    const d = document.createElement('div'); d.className = 'item ' + cl;
+    if (editando === obj) {
+      const i = document.createElement('input'); i.value = obj.titulo; i.maxLength = 200; i.setAttribute('aria-label', 'Novo nome');
+      let ok = false; const fim = grava => { if (ok) return; ok = true; editando = null;
+        if (grava && i.value.trim() && i.value.trim() !== obj.titulo) { obj.titulo = i.value.trim(); toca(obj, false); if (obj === nota) { titulo.value = nota.titulo; alturaTitulo(); pagina(); } } desenha(); };
+      i.onkeydown = e => { if (e.key === 'Enter') fim(true); if (e.key === 'Escape') fim(false); };
+      i.onblur = () => fim(true); confirma = i.onblur; d.append(i);
+    } else d.append(bt('nome', tx, faz), bt('lapis', '✎', () => { editando = obj; desenha(); }, 'Renomear ' + (obj.titulo || 'anotação')), bt('lapis', '✕', () => jogaFora(obj), 'Mandar para a lixeira: ' + (obj.titulo || 'anotação')));
+    fr.append(d); return d;
+  };
+  for (const a of areasVivas()) {
+    linha(a, 'area' + (a === areaAtiva ? ' ativa' : ''), (a.aberta ? '▾ ' : '▸ ') + a.titulo, () => { a.aberta = !a.aberta; areaAtiva = a; desenha(); });
+    if (!a.aberta) continue;
+    const ns = notasDe(a);
+    for (const n of ns) linha(n, 'nota' + (n === nota ? ' ativa' : ''), n.titulo || 'Sem título', () => { areaAtiva = a; abre(n); if (!deitado.matches) mostraLado(false); });
+    if (!ns.length) { const v = document.createElement('p'); v.className = 'vazio'; v.textContent = 'Nenhuma anotação'; fr.append(v); }
+  }
+  l.replaceChildren(fr); l.scrollTop = y;
+  const i = l.querySelector('input'); if (i) { i.focus(); i.select(); }
+}
+function abre(n) {
+  recolhe(); nota = n; lido = true; guardada = null; pend = null; pilha = []; volta = []; grupo = null; cursorNaTela = false;
+  if (n && itens.has(n.area)) areaAtiva = itens.get(n.area);
+  const pronta = !!n && !!n.ps;
+  $('palco').hidden = !pronta; $('nada').hidden = pronta;
+  $('nada').textContent = n ? 'Abrindo a anotação…' : areasVivas().length ? 'Escolha uma anotação ou crie uma nova.' : 'Crie uma área e depois uma anotação para começar.';
+  if (pronta) {
+    titulo.value = n.titulo; ed.replaceChildren(...n.ps.map(montaP));
+    nFolhas = 0; ancora = { x: .5, y: 0 }; aplicaZoom(); alturaTitulo(); pagina(); aplicaZoom();
+  } else if (n) carrega(n);
+  desenha();
+}
+async function carrega(n) {              // busca no banco o texto de uma anotação ainda não aberta neste aparelho
+  try { await naFila(async () => { if (!n.ps && itens.get(n.id) === n) await trazTexto(n); }); if (nota === n) abre(n.ps ? n : null); }
+  catch (e) { if (nota === n) $('nada').textContent = e.tipo === 'rede' ? 'Sem internet: esta anotação ainda não foi aberta neste aparelho. Quando a internet voltar, toque nela de novo.' : 'Não consegui abrir esta anotação. Toque nela de novo.'; }
+}
+function mostraTexto(ps) {               // troca o texto da anotação aberta por uma versão mais nova, sem sair do lugar
+  const q = document.activeElement === ed ? selecao() : null;
+  nota.ps = ps; lido = true; pilha = []; volta = []; grupo = null; pend = null; guardada = null;
+  titulo.value = nota.titulo; ed.replaceChildren(...ps.map(montaP)); alturaTitulo(); pagina();
+  if (q) { const lim = x => { const p = Math.min(x.p, ps.length - 1); return { p, o: Math.min(x.o, tam(ps[p])) }; }; marca({ ini: lim(q.ini), fim: lim(q.fim), inv: q.inv, so: q.so }); }
+}
+titulo.addEventListener('input', () => { titulo.value = titulo.value.replace(/\n/g, ' '); nota.titulo = titulo.value; toca(nota, false); alturaTitulo(); pagina(); desenha(); });
+titulo.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); ed.focus(); marca({ ini: { p: 0, o: 0 }, fim: { p: 0, o: 0 }, so: true }); } });
+$('lista').addEventListener('mousedown', e => { if (e.target.tagName === 'BUTTON') e.preventDefault(); });
+$('novaArea').onclick = () => { const a = criaArea('Nova área'); areaAtiva = a; editando = a; desenha(); $('lista').scrollTop = 1e6; };
+$('novaNota').onclick = () => {
+  if (!areaAtiva || areaAtiva.lixo || !itens.has(areaAtiva.id)) return avisa(areasVivas().length ? 'Toque antes na área onde a anotação vai ficar.' : 'Crie uma área primeiro.');
+  const n = criaNota(areaAtiva, ''); areaAtiva.aberta = true; abre(n);
+  if (!deitado.matches) mostraLado(false);
+  titulo.focus();
+};
+
+/* altura de linha em número inteiro para cada tamanho: a folha termina no mesmo ponto no PC e no iPad */
+const alturas = document.createElement('style');
+alturas.textContent = '#ed span{line-height:1.4}' + TAMANHOS.map(t => `#ed span[style*="font-size: ${t}pt"]{line-height:${Math.round(t * 4 / 3 * 1.4)}px}`).join('');
+document.head.append(alturas);
+
+/* ===== Banco de dados (Firebase Firestore) =====
+   O acesso é pela chave que fica no endereço, depois do "#". Quem confere a chave é o banco.
+   Nunca escrever a chave, nem a mensagem de erro original do banco (que traz o caminho com a chave), em lugar nenhum. */
+const BANCO = { projeto: 'fichario-5e590', endereco: 'https://firestore.googleapis.com/v1/' };
+const FORMATO = 1;                       // versão do formato dos dados
+const chave = location.hash.slice(1);
+const RAIZ = `projects/${BANCO.projeto}/databases/(default)/documents`;
+const nomeDe = id => `${RAIZ}/fichario/${chave}/itens/${id}`;
+const falha = tipo => Object.assign(new Error('Falha: ' + tipo), { tipo });
+const espera = ms => new Promise(r => setTimeout(r, ms));
+
+async function pede(acao, corpo) {
+  const ab = new AbortController(), rel = setTimeout(() => ab.abort(), 25000);
+  let r, j; const body = JSON.stringify(corpo);
+  try {
+    r = await fetch(BANCO.endereco + RAIZ + ':' + acao, { method: 'POST', body, headers: { 'Content-Type': 'text/plain' }, signal: ab.signal,
+      cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: document.visibilityState === 'hidden' && body.length < 20000 });
+    j = await r.json();
+  } catch (e) { throw falha(r && !r.ok ? 'servidor' : 'rede'); } finally { clearTimeout(rel); }
+  if (r.ok) return j;
+  const st = ((Array.isArray(j) ? j[0] : j) || {}).error?.status || '';
+  if (r.status === 403 || r.status === 401) throw falha('negado');
+  if (/FAILED_PRECONDITION|ALREADY_EXISTS|NOT_FOUND/.test(st)) throw falha('conflito');
+  throw falha(r.status === 429 ? 'cota' : 'servidor');
+}
+
+/* leitura */
+const valor = v => v === undefined ? undefined : 'stringValue' in v ? v.stringValue : 'integerValue' in v ? +v.integerValue : 'arrayValue' in v ? (v.arrayValue.values || []).map(valor) : null;
+const paraBanco = v => typeof v === 'number' ? { integerValue: String(v) } : { stringValue: v };
+const CAMPOS = ['tipo', ...META, 'rev', 'crev', 'partes', 'formato'];
+async function busca(ids, campos) {      // devolve só os que existem
+  const r = new Map();
+  for (let i = 0; i < ids.length; i += 200) {
+    const c = { documents: ids.slice(i, i + 200).map(nomeDe) }; if (campos) c.mask = { fieldPaths: campos };
+    for (const x of await pede('batchGet', c)) if (x.found) {
+      const f = x.found.fields || {}, d = { id: x.found.name.split('/').pop(), base: x.found.updateTime };
+      for (const k in f) d[k] = valor(f[k]);
+      r.set(d.id, d);
+    }
+  }
+  for (const d of r.values()) if (d.formato > FORMATO) throw falha('formato');
+  return r;
+}
+async function buscaTexto(id) {          // registro completo, juntando as partes de um texto muito grande
+  for (let t = 0; t < 4; t++) {
+    const d = (await busca([id])).get(id);
+    if (!d) return null;
+    let s = d.corpo, ok = true;
+    if (d.partes > 1) {
+      const ids = Array.from({ length: d.partes - 1 }, (_, k) => id + '~' + (k + 1));
+      for (const i of ids) { const p = (await busca([i])).get(i); if (!p || p.crev !== d.crev) { ok = false; break; } s += p.corpo; }
+    }
+    if (ok) { d.ps = expande(JSON.parse(s)); return d; }
+    await espera(300);
+  }
+  throw falha('servidor');
+}
+const doBanco = d => Object.fromEntries(META.map(k => [k, d[k] ?? (k === 'ordem' || k === 'lixo' ? 0 : '')]));
+function adota(it, d) { Object.assign(it, doBanco(d), { base: d.base, crev: d.crev || '', partes: d.partes || 1, orig: { ...doBanco(d), crev: d.crev || '' } }); ultOrdem = Math.max(ultOrdem, it.ordem); }
+async function trazTexto(it) {
+  const d = await buscaTexto(it.id);
+  if (!d) { if (!it.suja) itens.delete(it.id); return; }
+  if (it.suja) { if (it.orig && d.crev === it.orig.crev && !it.ps) it.ps = d.ps; else throw falha('servidor'); return; }
+  adota(it, d); it.ps = d.ps;
+}
+
+/* gravação */
+const PARTE = 300000;                    // no máximo 900 KB por registro; o limite do banco é 1 MB
+function fatia(s) {
+  const r = []; let i = 0;
+  while (i < s.length) { let f = Math.min(s.length, i + PARTE); if (f < s.length && (s.charCodeAt(f) & 0xFC00) === 0xDC00) f--; r.push(s.slice(i, f)); i = f; }
+  return r;
+}
+function escritas(it, rev) {
+  const c = { tipo: it.tipo, ...doBanco(it), rev, formato: FORMATO }, w = [];
+  let partes = it.partes;
+  if (it.tipo === 'nota' && (it.suja.corpo || !it.base)) {
+    const f = fatia(JSON.stringify(compacta(it.ps)));
+    partes = f.length; Object.assign(c, { corpo: f[0], crev: rev, partes });
+    for (let k = 1; k < f.length; k++) w.push({ update: { name: nomeDe(it.id + '~' + k), fields: { crev: paraBanco(rev), corpo: paraBanco(f[k]) } } });
+    for (let k = partes; k < it.partes; k++) w.push({ delete: nomeDe(it.id + '~' + k) });
+  }
+  w.unshift({ update: { name: nomeDe(it.id), fields: Object.fromEntries(Object.entries(c).map(([k, v]) => [k, paraBanco(v)])) },
+    updateMask: { fieldPaths: Object.keys(c) }, currentDocument: it.base ? { updateTime: it.base } : { exists: false } });
+  if (!it.base) w.push(naLista('appendMissingElements', [it.id]));
+  return { w, novo: { ...doBanco(it), crev: c.crev || it.crev }, partes };
+}
+const naLista = (op, ids) => ({ update: { name: nomeDe('lista'), fields: {} }, updateMask: { fieldPaths: [] }, updateTransforms: [{ fieldPath: 'ids', [op]: { values: ids.map(paraBanco) } }] });
+
+/* cópia temporária neste aparelho, só do que o banco ainda não confirmou */
+let ns = '', semEspaco = false; const sessao = novoId();
+const localDe = (it, s = sessao) => `fichario-p:${ns}:${s}:${it.id}`;
+function guardaLocal(it) {
+  try {
+    const { id, tipo, base, orig, suja, revs, partes, crev } = it;
+    localStorage.setItem(localDe(it), JSON.stringify({ id, tipo, base, orig, suja, revs, partes, crev, ...doBanco(it), c: it.ps && (suja.corpo || !base) ? compacta(it.ps) : null }));
+    semEspaco = false; return true;
+  } catch (e) { semEspaco = true; return false; }
+}
+function limpaLocal(it) { try { localStorage.removeItem(localDe(it)); } catch (e) {} }
+function guardaTudo() { relLocal = 0; recolhe(); for (const it of itens.values()) if (it.suja && it.gv !== it.v && guardaLocal(it)) it.gv = it.v; }
+
+let relLocal = 0, relEnvio = 0, desde = 0;
+function toca(it, corpo) {               // marca o item como mudado e programa as gravações
+  it.suja = { corpo: corpo || !!(it.suja && it.suja.corpo) }; it.v++;
+  if (!relLocal) relLocal = setTimeout(guardaTudo, corpo ? 500 : 0);
+  if (!desde) desde = Date.now();
+  if (!semRede) estado('salvando');
+  programa(Date.now() - desde > 30000 ? 0 : 3000);
+}
+const programa = ms => { clearTimeout(relEnvio); relEnvio = setTimeout(envia, ms); };
+
+/* aviso de situação */
+let semRede = false, ultSalvo = 0;
+function estado(s) {
+  const e = $('estado'); e.className = s === 'rede' ? 'rede' : s === 'erro' ? 'erro' : '';
+  const d = new Date(ultSalvo), hh = d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+  const hoje = d.toDateString() === new Date().toDateString();
+  e.textContent = { salvando: 'Salvando...', rede: 'Sem internet: guardado neste aparelho', erro: 'Erro ao salvar',
+    salvo: !ultSalvo ? 'Nada para salvar' : 'Salvo ' + (hoje ? '' : 'em ' + d.toLocaleDateString('pt-BR', { day: '2-digit', month: '2-digit' }) + ' ') + 'às ' + hh }[s === 'rede' && semEspaco ? 'erro' : s];
+}
+const haSujo = () => [...itens.values()].some(x => x.suja);
+
+/* uma operação de cada vez com o banco */
+let fila = Promise.resolve();
+const naFila = f => { const p = fila.then(f); fila = p.catch(() => {}); return p; };
+
+async function enviaUm(it) {
+  recolhe();
+  const v = it.v, rev = novoId(); it.revs = [...it.revs, rev].slice(-20);
+  guardaLocal(it); it.gv = it.v;
+  const { w, novo, partes } = escritas(it, rev);
+  const r = await pede('commit', { writes: w });
+  it.base = r.writeResults[0].updateTime; it.orig = novo; it.crev = novo.crev; it.partes = partes;
+  if (it.v === v) { it.suja = null; limpaLocal(it); } else { guardaLocal(it); it.gv = -1; }
+}
+const agora = () => new Date().toLocaleString('pt-BR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }).replace(',', '');
+function vira(it, corpoNovo) {           // a versão deste aparelho vira outra anotação; nada é descartado
+  recolhe();
+  const suf = ' (versão deste aparelho, ' + agora() + ')';
+  const c = novoItem('nota', { ...doBanco(it), titulo: (it.titulo || 'Sem título').slice(0, 200 - suf.length) + suf, ordem: it.ordem + 1, lixo: 0, ps: it.ps });
+  itens.set(c.id, c); toca(c, true); garanteArea(c, true);
+  adota(it, corpoNovo); it.ps = corpoNovo.ps; it.suja = null; it.revs = []; limpaLocal(it);
+  if (nota === it) { nota = c; lido = true; titulo.value = c.titulo; alturaTitulo(); pagina(); }
+  guardaTudo(); desenha();
+  avisos.push('A anotação "' + (it.titulo || 'Sem título') + '" também foi mudada em outro aparelho. As duas versões foram guardadas. A sua ficou com o nome "' + c.titulo + '".');
+}
+async function resolve(it) {             // o banco tem uma versão que este aparelho não conhecia
+  const d = it.tipo === 'nota' ? await buscaTexto(it.id) : (await busca([it.id])).get(it.id);
+  recolhe();
+  if (!d) {                              // apagada de vez em outro aparelho, mas mudada aqui
+    if (it.tipo === 'nota' && !it.ps) { itens.delete(it.id); limpaLocal(it); if (nota === it) abre(null); desenha(); return; }
+    it.base = null; it.orig = null; it.partes = 1; it.suja = { corpo: true }; garanteArea(it); return;
+  }
+  const O = it.orig || {};
+  if (it.revs.includes(d.rev)) {         // era a gravação daqui mesmo; só a resposta tinha se perdido
+    Object.assign(it, { base: d.base, crev: d.crev || '', partes: d.partes || 1, orig: { ...doBanco(d), crev: d.crev || '' } }); return;
+  }
+  if (it.tipo === 'nota' && it.suja.corpo && d.crev !== O.crev && !it.revs.includes(d.crev)) {
+    if (JSON.stringify(compacta(it.ps)) !== JSON.stringify(compacta(d.ps))) return vira(it, d);
+    it.suja.corpo = false;
+  }
+  if (it.titulo !== O.titulo && d.titulo !== O.titulo && d.titulo !== it.titulo) {
+    avisos.push('O nome foi mudado nos dois aparelhos. Ficou "' + d.titulo + '", do outro aparelho. O nome daqui era "' + it.titulo + '".');
+    it.titulo = d.titulo;
+  }
+  const lixoDaqui = it.lixo !== O.lixo;
+  for (const k of META) if (it[k] === O[k]) it[k] = d[k];
+  if (it.suja.corpo && !lixoDaqui) it.lixo = 0;        // mexeu no texto aqui: não some para a lixeira
+  if (it.tipo === 'nota' && !it.suja.corpo) { if (nota === it && it.ps && d.crev !== O.crev) { it.titulo = it.titulo; mostraTexto(d.ps); } else it.ps = d.ps; }
+  it.base = d.base; it.crev = d.crev || ''; it.partes = d.partes || 1; it.orig = { ...doBanco(d), crev: it.crev };
+  if (nota === it) titulo.value = it.titulo;
+  if (it.tipo === 'nota' && !it.lixo) garanteArea(it);
+  desenha();
+}
+let avisos = [];
+function mostraAvisos() { if (!avisos.length) return; const t = avisos.join('\n\n'); avisos = []; pergunta('Mudança em dois aparelhos', t + '\n\nNada foi perdido.', [[1, 'Entendi', 'forte']]); }
+
+let tentativa = 0;
+function envia() {
+  clearTimeout(relEnvio);
+  return naFila(async () => {
+    recolhe(); desde = 0;
+    if (!haSujo()) { estado('salvo'); return true; }
+    estado('salvando');
+    try {
+      for (let volta = 0; volta < 3; volta++) {
+        const l = emOrdem([...itens.values()].filter(x => x.suja)).sort((a, b) => (a.tipo === 'nota') - (b.tipo === 'nota'));
+        for (const it of l) for (let t = 0; it.suja && itens.get(it.id) === it; t++) {
+          const v = it.v;
+          try { await enviaUm(it); if (v !== it.v) break; }
+          catch (e) { if (e.tipo !== 'conflito' || t > 5) throw e; await resolve(it); }
+          if (!it.suja) break;
+        }
+        if (![...itens.values()].some(x => x.suja && !x.base)) break;
+      }
+      semRede = false; tentativa = 0; ultSalvo = Date.now();
+      if (haSujo()) { estado('salvando'); programa(3000); } else estado('salvo');
+      mostraAvisos(); return !haSujo();
+    } catch (e) { guardaTudo(); mostraAvisos(); caiu(e); return false; }
+  });
+}
+function caiu(e) {
+  semRede = e.tipo === 'rede'; estado(semRede ? 'rede' : 'erro');
+  if (e.tipo === 'cota') avisa('O limite gratuito de hoje do banco acabou. O texto está guardado neste aparelho e será enviado depois.');
+  programa(semRede ? 8000 : Math.min(300000, 10000 * 2 ** tentativa++));
+}
+function salva() { guardaTudo(); return envia(); }
+
+/* traz novidades do outro aparelho */
+let ultBusca = 0;
+async function sincroniza() {
+  ultBusca = Date.now();
+  const l = (await busca(['lista'])).get('lista'), ids = l ? l.ids || [] : [];
+  const rem = await busca(ids, CAMPOS); let mexeu = false;
+  for (const d of rem.values()) {
+    let it = itens.get(d.id);
+    if (!it) { it = novoItem(d.tipo, { id: d.id }); it.aberta = false; adota(it, d); itens.set(it.id, it); mexeu = true; continue; }
+    if (it.suja || it.base === d.base) continue;
+    if (it.ps && it.crev !== (d.crev || '')) {
+      if (nota === it) { const c = await buscaTexto(it.id); if (!c || it.suja) continue; adota(it, c); mostraTexto(c.ps); mexeu = true; continue; }
+      it.ps = null;
+    }
+    adota(it, d); mexeu = true;
+    if (nota === it) { titulo.value = it.titulo; alturaTitulo(); pagina(); }
+  }
+  for (const it of [...itens.values()]) if (it.base && !it.suja && !rem.has(it.id)) { itens.delete(it.id); mexeu = true; }
+  for (const it of [...itens.values()]) if (it.tipo === 'nota' && !it.lixo) garanteArea(it);
+  if (nota && (!itens.has(nota.id) || nota.lixo || (itens.get(nota.area) || {}).lixo) && !nota.suja) { abre(null); avisa('Esta anotação foi excluída no outro aparelho.'); }
+  if (areaAtiva && (!itens.has(areaAtiva.id) || areaAtiva.lixo)) areaAtiva = null;
+  if (mexeu && !editando) desenha();
+}
+async function confere() {               // ao voltar para o fichário, e a cada 30 s só para a anotação aberta
+  if (document.visibilityState !== 'visible' || !$('capa').hidden) return;
+  try {
+    await naFila(async () => {
+      if (Date.now() - ultBusca > 120000 || confere.tudo) { confere.tudo = false; await sincroniza(); }
+      else if (nota && !nota.suja && nota.base) { const d = (await busca([nota.id], ['rev'])).get(nota.id); if (nota && (!d || (d.id === nota.id && d.base !== nota.base)) && !nota.suja) await sincroniza(); }
+      if (semRede) { semRede = false; estado(haSujo() ? 'salvando' : 'salvo'); }
+    });
+    if (haSujo() && !relEnvioAtivo()) programa(0);
+  } catch (e) { if (e.tipo === 'rede') { semRede = true; estado('rede'); } }
+}
+const relEnvioAtivo = () => desde > 0;
+
+/* ===== Lixeira ===== */
+function garanteArea(n, viva) {          // recria a área de origem se ela não existir mais (ou, com "viva", se estiver na lixeira)
+  const a = itens.get(n.area); if (a && !(viva && a.lixo)) return a;
+  const nome = (a && a.titulo) || n.areaNome || 'Área recuperada';
+  const b = areasVivas().find(x => x.titulo === nome) || criaArea(nome);
+  n.area = b.id; n.areaNome = b.titulo; toca(n, false); return b;
+}
+function jogaFora(it) {
+  it.lixo = Date.now(); toca(it, false);
+  if (it.tipo === 'nota') { const a = itens.get(it.area); if (a) it.areaNome = a.titulo; }
+  if (nota && (nota === it || nota.area === it.id)) abre(null);
+  if (areaAtiva === it) areaAtiva = null;
+  desenha(); programa(0); avisa((it.tipo === 'area' ? 'Área' : 'Anotação') + ' na lixeira. Dá para recuperar.');
+}
+function recupera(it) {
+  if (it.tipo === 'nota') garanteArea(it, true);
+  it.lixo = 0; toca(it, false); programa(0); desenha(); desenhaLixo();
+}
+async function apagaDeVez(it) {
+  const alvo = [it, ...(it.tipo === 'area' ? notasDe(it) : [])], n = alvo.length - 1;
+  const r = await pergunta('Apagar de vez?', `"${it.titulo || 'Sem título'}"${n ? ` e ${n} ${n > 1 ? 'anotações' : 'anotação'} dentro dela` : ''} ${n ? 'serão apagadas' : 'será apagada'} para sempre. Não dá para voltar atrás.`, [[0, 'Cancelar'], [1, 'Apagar de vez', 'perigo']]);
+  if (!r) return;
+  if (alvo.some(x => x.suja) && !(await envia())) return avisa('Para apagar de vez é preciso internet. Nada foi apagado.');
+  try {
+    await naFila(async () => {
+      await sincroniza();
+      const l = alvo.filter(x => itens.get(x.id) === x);
+      if (!it.lixo || l.some(x => x.suja) || (it.tipo === 'area' && notasDe(it).some(x => !alvo.includes(x)))) throw falha('mudou');
+      for (let i = l.length; i > 0; i -= 50) { const g = l.slice(Math.max(0, i - 50), i); await apagaItens(g); g.forEach(x => itens.delete(x.id)); }
+    });
+    avisa('Apagado de vez.');
+  } catch (e) { avisa(e.tipo === 'rede' ? 'Para apagar de vez é preciso internet. Confira a lixeira quando ela voltar.' : 'Este item mudou em outro aparelho. Confira e tente de novo.'); }
+  desenha(); desenhaLixo();
+}
+const apagaItens = g => pede('commit', { writes: [...g.flatMap(x => [{ delete: nomeDe(x.id), currentDocument: { updateTime: x.base } }, ...Array.from({ length: x.partes - 1 }, (_, k) => ({ delete: nomeDe(x.id + '~' + (k + 1)) }))]), naLista('removeAllFromArray', g.map(x => x.id))] });
+function desenhaLixo() {
+  const d = $('lixo'), h = document.createElement('h2'), pe = document.createElement('div'), f = document.createElement('button');
+  h.textContent = 'Lixeira'; pe.className = 'pe'; f.textContent = 'Fechar'; f.onclick = () => d.close(); pe.append(f);
+  const l = [...itens.values()].filter(x => x.lixo).sort((a, b) => b.lixo - a.lixo).map(x => {
+    const r = document.createElement('div'), t = document.createElement('div'), s = document.createElement('small'), a = document.createElement('button'), b = document.createElement('button');
+    r.className = 'item'; t.textContent = x.titulo || 'Sem título'; const n = x.tipo === 'area' ? notasDe(x).length : 0;
+    s.textContent = (x.tipo === 'area' ? `Área com ${n} ${n === 1 ? 'anotação' : 'anotações'}` : 'Anotação de "' + ((itens.get(x.area) || {}).titulo || x.areaNome) + '"') + ', excluída em ' + new Date(x.lixo).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+    t.append(s); a.textContent = 'Recuperar'; a.onclick = () => recupera(x); b.textContent = 'Apagar de vez'; b.onclick = () => apagaDeVez(x); r.append(t, a, b); return r;
+  });
+  if (!l.length) { const p = document.createElement('p'); p.textContent = 'A lixeira está vazia.'; l.push(p); }
+  d.replaceChildren(h, ...l, pe); if (!d.open) d.showModal();
+}
+$('btLixo').onclick = desenhaLixo;
+
+/* ===== Cópia de segurança ===== */
+async function montaCopia() {
+  guardaTudo();
+  await naFila(async () => {
+    await sincroniza();
+    for (const it of [...itens.values()]) if (it.tipo === 'nota' && !it.ps) { await trazTexto(it); if (itens.get(it.id) === it && !it.ps) throw falha('servidor'); }
+  });
+  recolhe();
+  const l = emOrdem([...itens.values()]), tira = x => ({ id: x.id, ...doBanco(x) });
+  return { arquivo: 'fichario-teme', formato: FORMATO, criado: new Date().toISOString(), areas: l.filter(x => x.tipo === 'area').map(tira), notas: l.filter(x => x.tipo === 'nota').map(x => ({ ...tira(x), texto: compacta(x.ps) })) };
+}
+function baixaArquivo(c, nome) {
+  const d = new Date(), z = n => String(n).padStart(2, '0'), a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(c)], { type: 'application/json' }));
+  a.download = `${nome}-${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())}-${z(d.getHours())}h${z(d.getMinutes())}.json`;
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 60000);
+}
+const contaCopia = c => { const v = l => l.filter(x => !x.lixo).length, x = (n, s, p) => n + ' ' + (n === 1 ? s : p), l = c.areas.length + c.notas.length - v(c.areas) - v(c.notas);
+  return `${x(v(c.areas), 'área', 'áreas')}, ${x(v(c.notas), 'anotação', 'anotações')} e ${x(l, 'item', 'itens')} na lixeira`; };
+$('btBaixa').onclick = async () => {
+  avisa('Preparando a cópia…');
+  try { const c = await montaCopia(); baixaArquivo(c, 'fichario-copia'); avisa('Cópia baixada: ' + contaCopia(c) + '.'); }
+  catch (e) { avisa('Não consegui juntar o fichário inteiro' + (e.tipo === 'rede' ? ' sem internet' : '') + '. Nenhuma cópia foi baixada.'); }
+};
+function valida(c) {                     // devolve true só se o arquivo inteiro estiver em ordem
+  const txt = x => typeof x === 'string', num = x => Number.isSafeInteger(x) && x >= 0, ids = new Set();
+  const meta = x => x && txt(x.id) && /^[A-Za-z0-9]{8,40}$/.test(x.id) && !ids.has(x.id) && ids.add(x.id) && txt(x.titulo) && txt(x.area) && txt(x.areaNome) && num(x.ordem) && num(x.lixo);
+  return !!c && c.arquivo === 'fichario-teme' && num(c.formato) && c.formato >= 1 && c.formato <= FORMATO && txt(c.criado) && !isNaN(new Date(c.criado)) && Array.isArray(c.areas) && Array.isArray(c.notas) && c.areas.every(meta)
+    && c.notas.every(n => meta(n) && Array.isArray(n.texto) && n.texto.length > 0 && n.texto.every(p => Array.isArray(p) && p.length > 0 && p.every(r => Array.isArray(r) && txt(r[0]) && (r[1] === undefined || (Number.isInteger(r[1]) && r[1] >= 0 && r[1] < 8)) && (r[2] === undefined || (typeof r[2] === 'number' && r[2] >= 1 && r[2] <= 200)))));
+}
+$('btRestaura').onclick = () => { $('arquivo').value = ''; $('arquivo').click(); };
+$('arquivo').onchange = async () => { const f = $('arquivo').files[0]; if (f) restaura(await f.text()); };
+async function restaura(texto) {
+  let c = null; try { c = JSON.parse(texto); } catch (e) {}
+  if (!valida(c)) return pergunta('Arquivo não reconhecido', 'Este arquivo não é uma cópia de segurança do fichário, ou está danificado. Nada foi mudado.', [[1, 'Entendi', 'forte']]);
+  const quando = new Date(c.criado).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
+  let r = await pergunta('Restaurar esta cópia?', `Cópia feita em ${quando}, com ${contaCopia(c)}.\n\nEla vai TOMAR O LUGAR de tudo o que está no fichário hoje. Antes, vou baixar uma cópia do estado atual.`, [[0, 'Cancelar'], [1, 'Baixar a cópia atual e continuar', 'forte']]);
+  if (!r) return;
+  if (!(await salva())) return pergunta('Não deu para restaurar', 'Há texto que ainda não chegou ao banco. Espere aparecer "Salvo" e tente de novo. Nada foi mudado.', [[1, 'Entendi', 'forte']]);
+  let atual; try { atual = await montaCopia(); } catch (e) { return pergunta('Não deu para restaurar', 'Não consegui fazer a cópia do estado atual. Nada foi mudado.', [[1, 'Entendi', 'forte']]); }
+  baixaArquivo(atual, 'fichario-antes-de-restaurar');
+  r = await pergunta('A cópia do estado atual foi baixada?', `Confira se o arquivo "fichario-antes-de-restaurar" apareceu nos seus downloads. Ele tem ${contaCopia(atual)}.`, [[0, 'Não, cancelar'], [1, 'Sim, trocar agora', 'perigo']]);
+  if (!r) return;
+  $('capa').textContent = 'Restaurando… não feche esta página.'; $('capa').hidden = false;
+  try {
+    await naFila(async () => {
+      abre(null);
+      const l = [...c.areas.map(x => ['area', x]), ...c.notas.map(x => ['nota', x])].map(([tipo, x]) => { const v = itens.get(x.id);
+        return { ...novoItem(tipo, {}), id: x.id, ...doBanco(x), ps: x.texto ? expande(x.texto) : null, base: v ? v.base : null, partes: v ? v.partes : 1, suja: { corpo: true } }; });
+      let g = [], n = 0; const manda = async () => { if (g.length) await pede('commit', { writes: g }); g = []; n = 0; };
+      for (const it of l) { const { w } = escritas(it, novoId()), t = JSON.stringify(w).length; if (g.length + w.length > 300 || n + t > 3000000) await manda(); g.push(...w); n += t; }
+      await manda();
+      const fica = new Set(l.map(x => x.id)), sai = [...itens.values()].filter(x => !fica.has(x.id));
+      for (let i = 0; i < sai.length; i += 50) await apagaItens(sai.slice(i, i + 50));
+      itens = new Map(); areaAtiva = null; await sincroniza(); ultSalvo = Date.now();
+    });
+    $('capa').hidden = true; estado('salvo'); abre(null); avisa('Cópia restaurada: ' + contaCopia(c) + '.');
+  } catch (e) {
+    try { await naFila(async () => { itens = new Map(); await sincroniza(); }); } catch (x) {}
+    $('capa').hidden = true; desenha();
+    pergunta('A restauração não terminou', 'A conexão falhou ou outro aparelho mexeu no fichário durante a troca. Pode haver itens misturados. Repita a restauração com o mesmo arquivo. O estado de antes está no arquivo "fichario-antes-de-restaurar".', [[1, 'Entendi', 'forte']]);
+  }
+}
+
+/* ===== Início ===== */
+document.execCommand('defaultParagraphSeparator', false, 'p');
+async function recuperaPendentes() {     // texto que ficou neste aparelho sem chegar ao banco
+  let vivas = new Set();
+  try { vivas = new Set((await navigator.locks.query()).held.map(x => x.name)); } catch (e) {}
+  const pre = `fichario-p:${ns}:`, ks = []; let n = 0;
+  try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(pre)) ks.push(k); } } catch (e) { return 0; }
+  for (const k of ks) {
+    const s = k.split(':')[2]; if (s === sessao || vivas.has('fichario-' + s)) continue;
+    let p; try { p = JSON.parse(localStorage.getItem(k)); } catch (e) { continue; }
+    if (!p || !p.id || !p.suja) continue;
+    const { c, ...m } = p, ps = c ? expande(c) : null; let it = itens.get(p.id);
+    if (it && it.suja && ps) it = novoItem('nota', { ...m, id: novoId(), titulo: (m.titulo || 'Sem título').slice(0, 150) + ' (recuperada, ' + agora() + ')', base: null, orig: null, partes: 1, revs: [] });
+    else it = Object.assign(it || novoItem(p.tipo, {}), m);
+    it.ps = ps; it.gv = -1; itens.set(it.id, it); toca(it, !!ps);
+    if (guardaLocal(it)) localStorage.removeItem(k);
+    n++;
+  }
+  return n;
+}
+async function comeca() {
+  const invalido = () => { $('capa').textContent = 'Link incompleto ou inválido'; };
+  if (!/^[A-Za-z0-9_-]{22,200}$/.test(chave)) return invalido();
+  if (!BANCO.projeto) { $('capa').textContent = 'O banco de dados ainda não foi ligado.'; return; }
+  const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('local:' + chave));
+  ns = Array.from(new Uint8Array(b).slice(0, 8), x => x.toString(16).padStart(2, '0')).join('');
+  try { navigator.locks.request('fichario-' + sessao, () => new Promise(() => {})); } catch (e) {}
+  for (;;) {
+    try { await naFila(sincroniza); break; }
+    catch (e) {
+      if (e.tipo === 'negado') return invalido();
+      $('capa').textContent = e.tipo === 'rede' ? 'Sem internet para abrir o fichário.\nVou tentar de novo sozinho.\nO que ainda não tinha sido enviado continua guardado neste aparelho.'
+        : e.tipo === 'formato' ? 'Esta página está desatualizada. Feche e abra de novo.' : 'O banco de dados não respondeu. Vou tentar de novo sozinho.';
+      await espera(5000);
+    }
+  }
+  ultSalvo = Math.max(0, ...[...itens.values()].map(x => x.base ? Date.parse(x.base) : 0));
+  const n = await recuperaPendentes();
+  $('capa').hidden = true;
+  mostraLado(deitado.matches); estado('salvo'); abre(null);
+  if (n) { avisa('Recuperei o que tinha ficado sem salvar neste aparelho.'); envia(); }
+  setInterval(confere, 30000);
+}
+addEventListener('hashchange', () => location.reload());
+addEventListener('online', () => { if (haSujo()) envia(); else confere(); });
+addEventListener('offline', () => { if ($('capa').hidden) { semRede = true; guardaTudo(); estado('rede'); } });
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { if (haSujo()) { guardaTudo(); envia(); } }
+  else { confere.tudo = Date.now() - ultBusca > 5000; confere(); }
+});
+addEventListener('pagehide', () => { if (haSujo()) guardaTudo(); });
+addEventListener('beforeunload', e => { if (haSujo()) { guardaTudo(); envia(); e.preventDefault(); e.returnValue = ''; } });
+comeca();
+</script>
+</body>
+</html>
